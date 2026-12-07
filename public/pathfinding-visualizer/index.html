@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pathfinding Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="back" href="../">← Back to portfolio</a>
+    <h1>Pathfinding Visualizer</h1>
+    <p>Draw walls, drag the start and end nodes, then watch the algorithm search.</p>
+  </header>
+
+  <div class="controls">
+    <label>Algorithm
+      <select id="algo">
+        <option value="astar">A* Search</option>
+        <option value="dijkstra">Dijkstra</option>
+        <option value="bfs">Breadth-First Search</option>
+        <option value="dfs">Depth-First Search</option>
+      </select>
+    </label>
+    <label>Speed
+      <input id="speed" type="range" min="1" max="100" value="60">
+    </label>
+    <button id="run" class="primary">Visualize</button>
+    <button id="maze">Random maze</button>
+    <button id="clearPath">Clear path</button>
+    <button id="clearAll">Clear board</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="sw start"></i>Start</span>
+    <span><i class="sw end"></i>End</span>
+    <span><i class="sw wall"></i>Wall</span>
+    <span><i class="sw visited"></i>Visited</span>
+    <span><i class="sw path"></i>Shortest path</span>
+  </div>
+
+  <canvas id="board"></canvas>
+  <p id="stats" aria-live="polite">Ready.</p>
+
+  <script src="app.js"></script>
+</body>
+</html>
