@@ -82,6 +82,7 @@ const ids = ["top", ...NAV.map(([id]) => id)];
 const hue = (h) => ({ "--h": h });
 const rich = (t) => t.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 
+const TILT = ".stats li, .about-stats li, .mini, .skill, .avatar-card";
 const GLASS = ".nav-inner, .stats li, .about-stats li, .side, .job, .mini, .skill, .avatar-card, .frame, .contact-card, .code-card";
 
 function Effects() {
@@ -89,7 +90,28 @@ function Effects() {
   useEffect(() => {
     const root = document.documentElement;
     let raf = 0;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reset = (el) => ["--rx", "--ry", "--tx", "--ty"].forEach((k) => el.style.removeProperty(k));
+    const onOut = (e) => {
+      const el = e.target.closest && e.target.closest(`${TILT}, .btn`);
+      if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) reset(el);
+    };
     const onMove = (e) => {
+      if (fine) {
+        const tilt = e.target.closest && e.target.closest(TILT);
+        if (tilt) {
+          const r = tilt.getBoundingClientRect();
+          tilt.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 10}deg`);
+          tilt.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - 0.5) * 10}deg`);
+        }
+        const btn = e.target.closest && e.target.closest(".btn");
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty("--tx", `${(e.clientX - (r.left + r.width / 2)) * 0.18}px`);
+          btn.style.setProperty("--ty", `${(e.clientY - (r.top + r.height / 2)) * 0.28}px`);
+        }
+      }
       const glass = e.target.closest && e.target.closest(GLASS);
       if (glass) {
         const r = glass.getBoundingClientRect();
@@ -107,10 +129,12 @@ function Effects() {
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerout", onOut);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => {
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerout", onOut);
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
@@ -130,7 +154,7 @@ function Rotator({ words }) {
     return () => clearInterval(t);
   }, [words.length]);
   return (
-    <span className="rotator" key={i} aria-live="polite">
+    <span className="rotator" key={i} aria-live="off">
       {words[i]}
     </span>
   );
@@ -165,19 +189,20 @@ function Nav() {
     <header className={scrolled ? "nav scrolled" : "nav"}>
       <div className="wrap">
        <div className="nav-inner">
-        <a className="brand" href="#top" onClick={() => setOpen(false)} aria-label="Nishant Kumar, back to top">
-          <span className="brand-mark">NK<span>.</span></span>
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">NK<span>.</span></span>
           <span className="brand-name">Nishant Kumar</span>
         </a>
         <button
           className="nav-toggle"
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}
         >
           <span /><span /><span />
         </button>
-        <nav className={open ? "nav-links open" : "nav-links"}>
+        <nav id="site-nav" aria-label="Primary" className={open ? "nav-links open" : "nav-links"}>
           {NAV.map(([id, label]) => (
             <a
               key={id}
@@ -257,7 +282,7 @@ function CodeCard() {
   return (
     <figure className="code-card" aria-hidden="true">
       <div className="code-bar"><i /><i /><i /><span>{sn.file}</span></div>
-      <pre key={i}>{highlight(sn.code)}</pre>
+      <pre key={i} className={i ? "swap" : undefined}>{highlight(sn.code)}</pre>
       <figcaption>
         <span>{sn.cap}</span>
         <span className="dots">{SNIPPETS.map((x, n) => <i key={x.file} className={n === i ? "on" : ""} />)}</span>
@@ -684,8 +709,9 @@ export default function App() {
   return (
     <div ref={ref}>
       <Effects />
+      <a className="skip" href="#main">Skip to content</a>
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <Ticker />
         <About />

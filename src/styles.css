@@ -171,7 +171,7 @@ h1 { font-size: clamp(2.2rem, 4.3vw, 3.5rem); line-height: 1.04; letter-spacing:
 .code-bar i:nth-child(2) { background: #febc2e; }
 .code-bar i:nth-child(3) { background: #28c840; }
 .code-bar span { margin-left: 8px; }
-.code-card pre { margin: 0; padding: 18px 20px 8px; min-height: calc(12.25em + 26px); animation: pop 0.5s ease; font-family: var(--mono); font-size: 0.84rem; line-height: 1.75; overflow-x: auto; color: #e6e6f5; white-space: pre; }
+.code-card pre { margin: 0; padding: 18px 20px 8px; min-height: calc(12.25em + 26px); font-family: var(--mono); font-size: 0.84rem; line-height: 1.75; overflow-x: auto; color: #e6e6f5; white-space: pre; }
 .code-card .k { color: #f472b6; }
 .code-card .f { color: #fbbf24; }
 .code-card .c { color: #6b7aa6; font-style: italic; }
@@ -397,7 +397,7 @@ h1 { font-size: clamp(2.2rem, 4.3vw, 3.5rem); line-height: 1.04; letter-spacing:
 .metric span { color: var(--muted); font-size: 0.88rem; }
 @media (max-width: 820px) { .about-stats { grid-template-columns: repeat(2, 1fr); } }
 
-@media (max-width: 700px) { .brand-name { display: none; } }
+@media (max-width: 700px) { .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 /* =====================================================================
    Liquid glass
@@ -522,3 +522,38 @@ body::after {
 }
 /* screenshot frames hold an opaque image, so they keep the glass edge and tint but skip the blur layer */
 .frame, .phones { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- skip link ---------- */
+.skip { position: fixed; left: 16px; top: -60px; z-index: 200; padding: 10px 18px; border-radius: 999px; background: var(--grad); color: #fff; font-weight: 700; text-decoration: none; transition: top 0.2s; }
+.skip:focus { top: 14px; }
+#main { scroll-margin-top: 80px; }
+section[id] { scroll-margin-top: 84px; }
+
+/* ---------- tilt + magnetic buttons (fine pointers only; JS sets --rx --ry --tx --ty) ---------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stats li, .about-stats li, .mini, .skill, .avatar-card { transition: transform 0.25s ease-out, border-color 0.22s, box-shadow 0.22s; will-change: transform; }
+  .stats li:hover, .about-stats li:hover, .mini:hover, .skill:hover, .avatar-card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
+  .btn { transition: transform 0.18s ease-out, box-shadow 0.18s, background-position 0.4s; }
+  .btn:hover { transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 2px)) scale(1.04); }
+}
+
+/* ---------- hero entrance ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-grid > div:first-child > * { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .hero-grid > div:first-child > :nth-child(2) { animation-delay: 0.04s; }
+  .hero-grid > div:first-child > :nth-child(3) { animation-delay: 0.08s; }
+  .hero-grid > div:first-child > :nth-child(4) { animation-delay: 0.12s; }
+  .hero-grid > div:first-child > :nth-child(5) { animation-delay: 0.16s; }
+  .hero-grid > div:first-child > :nth-child(6) { animation-delay: 0.2s; }
+  .hero-grid > .code-card { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards, float 7s ease-in-out 0.8s infinite; }
+}
+
+/* ---------- lighter glass on touch / small screens ---------- */
+@media (max-width: 820px), (hover: none) {
+  :root { --lg-blur: blur(12px) saturate(1.5); }
+  .eyebrow, .socials a, .btn-ghost, .tags li, .badge:not(.live), .shots button, .more-btn, .frame-bar span, .avatar-card figcaption, .metric { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body::after { display: none; }
+}
+
+.code-card pre.swap { animation: pop 0.5s ease; }
