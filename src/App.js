@@ -298,8 +298,8 @@ function Hero() {
         <div>
           <p className="eyebrow"><i className="pulse" />{profile.role} · {profile.company}</p>
           <h1>
-            Hi, I'm <span className="nowrap">{profile.name}.</span>
-            <br />
+            <span className="hello">Hi, I'm</span>
+            <span className="nowrap">{profile.name}.</span>
             <span className="grad role">C++ Developer &amp; Python Automator</span>
           </h1>
           <p className="lead">
@@ -330,7 +330,7 @@ function Hero() {
       <div className="wrap">
         <ul className="stats">
           {stats.map((s, i) => (
-            <li key={s.value} style={hue([20, 265, 190][i % 3])}>
+            <li key={s.value} style={hue([172, 232, 205][i % 3])}>
               <strong>{s.value}</strong>
               <span>{s.label}</span>
             </li>
@@ -569,7 +569,7 @@ function Gallery({ media, title }) {
   );
 }
 
-function ProjectCard({ p }) {
+function ProjectCard({ p, i, total }) {
   const [open, setOpen] = useState(false);
   return (
     <article className={open ? "proj details-open" : "proj"} data-reveal style={hue(p.hue)}>
@@ -577,6 +577,7 @@ function ProjectCard({ p }) {
         <Gallery media={p.media} title={p.title} />
       </div>
       <div className="proj-info">
+        <p className="proj-no" aria-hidden="true"><b>{String(i + 1).padStart(2, "0")}</b> / {String(total).padStart(2, "0")}</p>
         <ul className="badges">
           {p.status.map((st) => (
             <li key={st} className={st.startsWith("Live") ? "badge live" : "badge"}>{st}</li>
@@ -610,7 +611,7 @@ function Projects() {
       <div className="wrap">
         <Heading n="03" title="Projects" sub="Four products I've built and shipped. Open the live app or read the code." />
         <div className="proj-list">
-          {projects.map((p) => <ProjectCard key={p.title} p={p} />)}
+          {projects.map((p, i) => <ProjectCard key={p.title} p={p} i={i} total={projects.length} />)}
         </div>
         <p className="more">
           More on <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -673,18 +674,47 @@ function Skills() {
   );
 }
 
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+    } catch (err) {
+      const t = document.createElement("textarea");
+      t.value = profile.email;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      document.body.removeChild(t);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <button type="button" className="btn btn-ghost" onClick={copy}>
+      {copied ? "Copied ✓" : "Copy email"}
+      <span className="sr-only" role="status">{copied ? "Email address copied to clipboard" : ""}</span>
+    </button>
+  );
+}
+
 function Contact() {
   return (
-    <section id="contact" className="section alt contact">
+    <section id="contact" className="section contact">
       <div className="wrap">
         <div className="contact-card" data-reveal>
           <p className="eyebrow">Get in touch</p>
           <h2 className="big">Have a role or a <span className="grad">project in mind?</span></h2>
+          <p className="contact-sub">I'm based in {profile.location}. The quickest way to reach me is email.</p>
           <a className="btn btn-big" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div className="contact-actions">
+            <CopyEmail />
+            <a className="btn btn-ghost" href={`${PUBLIC}/${profile.resume}`} target="_blank" rel="noopener noreferrer">Download resume</a>
+          </div>
           <ul className="socials">
-            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href={profile.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><FaLinkedin aria-hidden="true" />LinkedIn</a></li>
+            <li><a href={profile.github} target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden="true" />GitHub</a></li>
+            <li><a href={profile.leetcode} target="_blank" rel="noopener noreferrer"><SiLeetcode aria-hidden="true" />LeetCode</a></li>
             <li><a href={profile.phoneHref}>{profile.phone}</a></li>
           </ul>
         </div>
@@ -696,9 +726,18 @@ function Contact() {
 function Footer() {
   return (
     <footer className="footer">
-      <div className="wrap">
-        <span>© {new Date().getFullYear()} {profile.name} · {profile.location}</span>
-        <a href="#top">Back to top ↑</a>
+      <div className="wrap footer-grid">
+        <div>
+          <strong>{profile.name}</strong>
+          <span>{profile.role}, {profile.company}</span>
+        </div>
+        <nav aria-label="Footer">
+          {NAV.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
+        <div className="footer-end">
+          <span>© {new Date().getFullYear()} · Built with React</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   );

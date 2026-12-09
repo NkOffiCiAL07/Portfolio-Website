@@ -46,7 +46,7 @@ export const mentoring = [
 export const experience = [
   {
     role: "Senior Member of Technical Staff",
-    hue: 20,
+    hue: 172,
     company: "Siemens EDA (Tessent DFT)",
     place: "Noida, India",
     when: "Jan 2024 – Present",
@@ -64,7 +64,7 @@ export const experience = [
   },
   {
     role: "Data Scientist",
-    hue: 265,
+    hue: 232,
     company: "Turtlemint",
     place: "Pune, India",
     when: "Jul 2023 – Jan 2024",
@@ -78,7 +78,7 @@ export const experience = [
   },
   {
     role: "Software Engineering Intern",
-    hue: 190,
+    hue: 205,
     company: "Siemens EDA",
     place: "Noida, India",
     when: "Jun 2022 – Dec 2022",
@@ -96,7 +96,7 @@ export const projects = [
   {
     title: "Traceon",
     metric: { value: "4 languages", label: "C, C++, Python and Java, stepped through on LLDB" },
-    hue: 265,
+    hue: 232,
     status: ["Live", "Open source"],
     tagline: "See code execute, frame by frame.",
     summary:
@@ -122,7 +122,7 @@ export const projects = [
   {
     title: "CineWise",
     metric: { value: "10,000+", label: "titles to browse, filter and pick from" },
-    hue: 38,
+    hue: 172,
     status: ["Live"],
     tagline: "Less scrolling. Better stories.",
     summary:
@@ -148,7 +148,7 @@ export const projects = [
   {
     title: "FormPilot AI",
     metric: { value: "100% local", label: "the AI runs on your own machine through Ollama" },
-    hue: 168,
+    hue: 160,
     status: ["Open source", "Runs locally"],
     tagline: "Understand, suggest, review, then fill.",
     summary:
@@ -174,7 +174,7 @@ export const projects = [
   {
     title: "SplitFree",
     metric: { value: "4 split types", label: "equal, exact, percentage and share" },
-    hue: 330,
+    hue: 250,
     status: ["Live as Splitr Pro", "Open source"],
     tagline: "Split expenses, not friendships.",
     summary:
@@ -201,7 +201,7 @@ export const projects = [
 export const playground = [
   {
     title: "Pathfinding Visualizer",
-    hue: 190,
+    hue: 205,
     text: "A*, Dijkstra, BFS and DFS animated on a draggable grid. Draw walls, move the nodes, and watch it search.",
     tags: ["JavaScript", "Canvas"],
     live: "pathfinding-visualizer/index.html",
@@ -209,21 +209,21 @@ export const playground = [
   },
   {
     title: "Tic-Tac-Toe",
-    hue: 330,
+    hue: 250,
     text: "A two-player game with win detection across rows, columns and diagonals.",
     tags: ["JavaScript"],
     code: "https://github.com/NkOffiCiAL07/TIC-TAC-TOE-GAME",
   },
   {
     title: "Number Guessing Game",
-    hue: 38,
+    hue: 172,
     text: "A small browser game, hosted on GitHub Pages.",
     tags: ["JavaScript"],
     code: "https://github.com/NkOffiCiAL07/NumberGuessGame.github.io",
   },
   {
     title: "House Price Predictor",
-    hue: 150,
+    hue: 160,
     text: "A regression model that predicts house prices, with a small web front end.",
     tags: ["Python", "Scikit-Learn"],
     code: "https://github.com/NkOffiCiAL07/HousePricePredictor",
@@ -233,32 +233,32 @@ export const playground = [
 export const skills = [
   {
     group: "C++ and systems",
-    hue: 265,
+    hue: 232,
     items: ["C++17", "STL", "Templates", "RAII", "Smart pointers", "Move semantics", "Multithreading", "Memory management", "Data structures and algorithms"],
   },
   {
     group: "EDA and domain",
-    hue: 190,
+    hue: 205,
     items: ["Tessent DFT", "RTL synthesis", "RTL parsing and elaboration", "Verilog", "VHDL", "Netlists"],
   },
   {
     group: "Languages",
-    hue: 330,
+    hue: 250,
     items: ["C", "Python", "TCL", "Bash", "SQL", "JavaScript", "TypeScript"],
   },
   {
     group: "Debugging and tooling",
-    hue: 38,
+    hue: 172,
     items: ["GDB", "LLDB", "Valgrind", "Make", "Git", "Linux", "Docker", "GitHub Actions"],
   },
   {
     group: "ML and data",
-    hue: 150,
+    hue: 160,
     items: ["PyTorch", "OpenCV", "Scikit-Learn", "PySpark", "AWS S3/EC2"],
   },
   {
     group: "Web",
-    hue: 15,
+    hue: 190,
     items: ["React", "Next.js", "FastAPI", "Node.js", "MongoDB", "Tailwind"],
   },
 ];

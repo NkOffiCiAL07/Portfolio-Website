@@ -1,59 +1,53 @@
-# Nishant Kumar — Portfolio Website
+# Nishant Kumar | Portfolio
 
-A personal portfolio website built with **React** and **styled-components**, showcasing my work experience, projects, and skills.
+Personal portfolio for a C++ / EDA software engineer (Siemens EDA, Tessent DFT), covering experience, shipped projects and skills.
 
-**Live:** [nkofficial07.github.io/Portfolio-Website](https://nkofficial07.github.io/Portfolio-Website/)
-
----
+**Live:** https://nkofficial07.github.io/Portfolio-Website/
 
 ## Sections
 
-- **Home** — Hero section with animated role titles and company tag
-- **About** — Professional bio with photo
-- **Experience** — Work history at Siemens EDA and Turtlemint
-- **Projects** — Featured project showcase with live/code links
-- **Technologies** — Tech stack icons
-- **Playground** — Practice projects and birthday countdown
-- **Contact** — Email, phone, and social links
+- **Hero**: role, headline metrics and a rotating C++ optimisation snippet
+- **About**: bio, education, mentoring and volunteering
+- **Experience**: timeline with expandable bullet points
+- **Projects**: four case studies with live demos, source links, screenshots and a lightbox
+- **Playground**: smaller practice projects, including a hosted pathfinding visualizer
+- **Skills**: grouped by area
+- **Contact**: email (with copy-to-clipboard), resume download and social links
 
-## Tech Stack
+## Stack
 
-- React 17 with code splitting (`React.lazy` / `Suspense`)
-- styled-components for component-level styling
-- react-scroll for smooth navigation
-- react-parallax for parallax sections
-- react-icons for iconography
-- IntersectionObserver-based scroll-reveal animations
-- Deployed via GitHub Pages
+- React 17 on Create React App, plain CSS (no UI framework)
+- `react-icons` for icons; everything else is hand-written
+- Fonts (Inter, JetBrains Mono) self-hosted from `public/fonts`
+- Project screenshots served as WebP
+- Deployed to GitHub Pages with `gh-pages`
 
-## Getting Started
+## Design notes
+
+- Dark "silicon" look: near-black base, a faint die-grid, indigo and mint accents, amber used sparingly
+- Liquid-glass surfaces (blur, saturation, edge highlights) with a pointer-following sheen
+- Card tilt and magnetic buttons on fine pointers only
+- Respects `prefers-reduced-motion` and `prefers-reduced-transparency`
+- Skip link, labelled landmarks, visible focus states
+
+## Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Start dev server
-npm start
-
-# Build for production
-npm run build
-
-# Deploy to GitHub Pages
-npm run deploy
+npm start          # dev server on http://localhost:3000/Portfolio-Website
+npm run build      # production build
+npm run deploy     # build and publish to the gh-pages branch
 ```
 
-## Features
+## Structure
 
-- Responsive design for mobile and desktop
-- Scroll-reveal animations on all sections
-- Staggered hero entrance animations
-- Frosted glass sticky navbar with backdrop blur
-- Downloadable resume from navbar
-- Grayscale-to-color tech icon hover effects
-- Project card lift and shadow hover transitions
-- Error boundary for graceful error handling
-- SEO meta tags and accessibility support (`prefers-reduced-motion`)
+```
+src/App.js        components (Nav, Hero, About, Experience, Projects, ...)
+src/data.js       all content: profile, experience, projects, skills
+src/styles.css    design tokens, layout, glass layer, responsive rules
+public/           index.html, fonts, project images, resume, social preview
+```
 
-## License
+Content lives in `src/data.js`, so most edits do not touch the components.
 
 &copy; Nishant Kumar
