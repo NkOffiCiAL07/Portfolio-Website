@@ -627,3 +627,15 @@ h1 { font-size: clamp(2.6rem, 5.8vw, 4.7rem); }
 .btn:not(.btn-ghost)::after { z-index: -1; }
 .btn-ghost { color: var(--text); }
 @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* ---------- mobile fixes ---------- */
+.btn-big { word-break: normal; overflow-wrap: anywhere; max-width: 100%; }
+@media (max-width: 520px) {
+  .btn-big { padding: 16px 22px; font-size: clamp(0.8rem, 4.1vw, 1.1rem); white-space: nowrap; }
+  .contact-card { padding-inline: 18px; }
+}
+@media (max-width: 820px) {
+  .nav-links { background-image: none; background-color: rgba(9, 11, 18, 0.98); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--lg-edge); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9); }
+  .nav-links a:not(.btn) { min-height: 44px; display: flex; align-items: center; }
+  .shots button { min-height: 44px; }
+}
