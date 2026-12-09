@@ -10,22 +10,26 @@ export default function CountUp({ value }) {
   const [p, setP] = useState(prefersReducedMotion() ? 1 : 0);
 
   useEffect(() => {
-    if (p === 1 || !ref.current) return undefined;
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return undefined;
     let raf = 0;
+    let backstop = 0;
     const io = new IntersectionObserver(([en]) => {
       if (!en.isIntersecting) return;
       io.disconnect();
       const t0 = performance.now();
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / 1400);
+      const step = () => {
+        const k = Math.max(0, Math.min(1, (performance.now() - t0) / 1400));
         setP(1 - (1 - k) ** 3);
         if (k < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
+      /* if frames are throttled (background tab, slow device), still land on the real numbers */
+      backstop = setTimeout(() => { cancelAnimationFrame(raf); setP(1); }, 1800);
     }, { threshold: 0.6 });
-    io.observe(ref.current);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [p]);
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); clearTimeout(backstop); };
+  }, []);
 
   return (
     <span ref={ref}>
