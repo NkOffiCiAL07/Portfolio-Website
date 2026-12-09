@@ -208,11 +208,11 @@ kbd { font-family: var(--mono); font-size: 0.72rem; padding: 2px 7px; border-rad
 .num::after { content: ""; width: 64px; height: 1px; background: linear-gradient(90deg, var(--mint), transparent); }
 .heading h2 { overflow: hidden; margin-top: 12px; padding-bottom: 0.08em; font-size: clamp(2.8rem, 8vw, 6.4rem); line-height: 1; letter-spacing: -0.055em; font-weight: 800; }
 .heading h2 span { display: inline-block; transform: translateY(108%); transition: transform 0.9s var(--ease); }
-.heading.is-visible h2 span { transform: none; }
+.heading[data-in] h2 span { transform: none; }
 .heading p { margin-top: 12px; color: var(--muted); max-width: 40em; font-size: 1.05rem; }
 
 [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.8s var(--ease); }
-[data-reveal].is-visible { opacity: 1; transform: none; }
+[data-reveal][data-in] { opacity: 1; transform: none; }
 
 /* about */
 .about-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }

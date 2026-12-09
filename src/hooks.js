@@ -7,14 +7,14 @@ export function useReveal() {
     if (!el) return undefined;
     const targets = el.querySelectorAll("[data-reveal]");
     if (!("IntersectionObserver" in window)) {
-      targets.forEach((t) => t.classList.add("is-visible"));
+      targets.forEach((t) => t.setAttribute("data-in", ""));
       return undefined;
     }
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
+            e.target.setAttribute("data-in", "");
             io.unobserve(e.target);
           }
         });
